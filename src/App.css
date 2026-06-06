@@ -160,6 +160,67 @@ li::before { content: '✓'; position: absolute; left: 0; color: var(--burgundy)
 .contacts span { color: rgba(255,255,255,.64); }
 footer { display: flex; justify-content: space-between; gap: 20px; width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 48px; color: var(--muted); border-top: 1px solid var(--line); }
 
+/* Subtle motion system: tactile, premium, not noisy */
+.nav, .brand-mark, .nav-links a, .nav-cta, .button, .trust-row span,
+.hero-card, .report-card, .mini-card, .benefit-grid article, .check-panel,
+.verdict, .timeline article, .timeline span, .plan, .start, .contacts,
+.contacts a {
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s cubic-bezier(.2,.8,.2,1),
+    border-color .28s ease,
+    background .28s ease,
+    color .2s ease,
+    opacity .28s ease;
+}
+
+.nav:hover { transform: translateY(-2px); box-shadow: 0 18px 56px rgba(45, 29, 18, .12); }
+.brand:hover .brand-mark, .brand-mark:hover { transform: rotate(-4deg) scale(1.04); }
+.nav-links a:hover { transform: translateY(-1px); }
+.nav-cta:hover, .button:hover { transform: translateY(-3px); box-shadow: 0 22px 54px rgba(107,24,53,.28); }
+.button:active, .nav-cta:active { transform: translateY(0) scale(.98); }
+.ghost:hover { background: rgba(255,255,255,.82); border-color: rgba(107,24,53,.36); }
+.trust-row span:hover { transform: translateY(-2px); border-color: rgba(107,24,53,.24); background: rgba(255,255,255,.86); }
+
+.hero-card { will-change: transform; }
+.hero-card:hover { transform: translateY(-8px) rotate(.25deg); box-shadow: 0 34px 110px rgba(47, 27, 17, .22); }
+.hero-card:hover .seal { transform: translate(-50%, -50%) rotate(-3deg) scale(1.03); }
+.hero-card:hover .card-glow { transform: translate(-50%, -50%) scale(1.08); opacity: .9; }
+.seal, .card-glow { transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+.report-card:hover, .mini-card:hover { transform: translateY(-4px); }
+
+.benefit-grid article:hover, .timeline article:hover, .plan:hover, .verdict:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196,154,74,.5);
+  box-shadow: 0 28px 86px rgba(47,27,17,.14);
+}
+.benefit-grid article:hover strong { transform: translateX(2px); }
+.benefit-grid strong { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.check-panel:hover, .start:hover { transform: translateY(-5px); box-shadow: 0 34px 92px rgba(47,27,17,.18); }
+.timeline article:hover span { transform: rotate(-6deg) scale(1.06); background: var(--burgundy); }
+.plan.accent:hover { transform: translateY(-8px) scale(1.01); }
+.contacts:hover { transform: translateY(-3px); background: rgba(255,255,255,.13); }
+.contacts a:hover { transform: translateX(4px); color: var(--gold-soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mini-card.left { animation: float-soft 6.5s ease-in-out infinite; }
+  .mini-card.right { animation: float-soft 7.5s ease-in-out .6s infinite reverse; }
+  .card-glow { animation: pulse-glow 5s ease-in-out infinite; }
+}
+
+@keyframes float-soft {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: .72; scale: 1; }
+  50% { opacity: .95; scale: 1.04; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
 @media (max-width: 920px) {
   .nav-links { display: none; }
   .hero, .section-head.split, .check-block, .timeline, .price-grid, .start { grid-template-columns: 1fr; }
